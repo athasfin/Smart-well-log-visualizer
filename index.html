@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Well Log Visualizer · Petrophysics workspace</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="engine.js"></script>
+    <script defer src="example.js"></script>
+    <script defer src="research/results.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          <svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true">
+            <path
+              fill="#54e5c4"
+              d="M0 9 17 1l17 8-17 8zM0 17l5-2.5 12 5.7 12-5.7 5 2.5-17 8zM0 25l5-2.5 12 5.7 12-5.7 5 2.5-17 8z"
+            />
+          </svg>
+          Smart Well Log <span>Visualizer</span>
+        </div>
+        <nav aria-label="Workspace">
+          <button data-tab="logs" aria-pressed="true">Well logs</button
+          ><button data-tab="cross">Crossplots</button><button data-tab="zones">Intervals</button
+          ><button data-tab="qc">Data quality</button><button data-tab="ml">ML study</button>
+        </nav>
+        <div class="actions">
+          <button id="upload">
+            <svg viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M4 15v6h16v-6" /></svg>Import
+          </button>
+          <button id="export">
+            <svg viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 15v6h16v-6" /></svg>Export
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="workspace">
+        <div class="intro">
+          <div>
+            <div class="well">
+              <h1 id="name">Sundar-01</h1>
+              <span class="badge" id="source">Synthetic well</span>
+            </div>
+            <div id="subtitle"></div>
+          </div>
+          <div class="view">
+            <span>Depth window</span><label>Top <input type="number" id="top" step="any" /></label
+            ><label>Base <input type="number" id="base" step="any" /></label><span>m</span
+            ><button id="zoom">Zoom</button
+            ><button id="resetZoom" title="Full depth range">Reset</button>
+          </div>
+        </div>
+        <p id="notice" role="alert" hidden></p>
+        <div id="stats" class="card"></div>
+        <div class="layout">
+          <article class="card" id="display"></article>
+          <aside>
+            <div class="card">
+              <div class="title">
+                <h2>Screening cutoffs</h2>
+                <button class="link" id="reset">Reset</button>
+              </div>
+              <div id="sliders"></div>
+              <div class="model">
+                <div>
+                  <b>Archie model</b>
+                  <p id="params"></p>
+                </div>
+                <button id="edit">Edit</button>
+              </div>
+            </div>
+            <div class="card summary">
+              <div class="title">
+                <h2>Interval review</h2>
+                <button class="link" id="see">View all →</button>
+              </div>
+              <div id="review"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section id="ml" hidden></section>
+      <footer>
+        <span>Smart Well Log Visualizer &nbsp; / &nbsp; Thasfin Ahmed</span>
+        <div>
+          <button id="help" class="link">Methods &amp; limits</button> &nbsp; · &nbsp;
+          <a href="https://github.com/athasfin/smart-well-log-visualizer">GitHub ↗</a>
+        </div>
+      </footer>
+    </main>
+    <dialog id="dialog">
+      <div class="title">
+        <h2 id="dialogTitle"></h2>
+        <button aria-label="Close" id="close">×</button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <noscript>Enable JavaScript to view well logs.</noscript>
+  </body>
+</html>
